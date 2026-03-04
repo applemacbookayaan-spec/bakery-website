@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plaza Bakery | The Artisan Standard of Srinagar</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #C5A059;
+            --dark-espresso: #1A1310;
+            --ivory: #F9F7F2;
+            --sepia: #705C53;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--ivory);
+            color: var(--dark-espresso);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+        }
+
+        /* --- Luxury Navigation --- */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(26, 19, 16, 0.98);
+            padding: 1rem 4rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links { display: flex; gap: 3rem; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        nav.scrolled .nav-links a { color: var(--gold); }
+
+        /* --- Hero Cinema --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .gold-btn {
+            padding: 1.2rem 3rem;
+            background: var(--gold);
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            border: none;
+            transition: var(--transition);
+            display: inline-block;
+            margin-top: 2rem;
+        }
+
+        .gold-btn:hover {
+            background: white;
+            color: var(--dark-espresso);
+            transform: translateY(-5px);
+        }
+
+        /* --- Marketplace Grid --- */
+        .section-padding { padding: 8rem 10%; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            color: var(--dark-espresso);
+        }
+
+        .section-header span {
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            padding: 1rem;
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-info {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .price {
+            color: var(--gold);
+            font-weight: 600;
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        /* --- Srinagar Heritage Section --- */
+        .heritage-block {
+            background: var(--dark-espresso);
+            color: var(--ivory);
+            display: flex;
+            align-items: center;
+        }
+
+        .heritage-img {
+            flex: 1;
+            height: 600px;
+            background: url('https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+        }
+
+        .heritage-text {
+            flex: 1;
+            padding: 5rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .heritage-block { flex-direction: column; }
+            nav { padding: 1rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="main-nav">
+        <a href="#" class="logo">Plaza Bakery</a>
+        <div class="nav-links">
+            <a href="#heritage">Heritage</a>
+            <a href="#collection">Collection</a>
+            <a href="#bespoke">Bespoke</a>
+            <a href="#visit">Visit</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <span>ESTABLISHED 1992</span>
+            <h1>The Art of Kashmiri Baking</h1>
+            <p>Sourcing the finest local walnuts and grains since three decades.</p>
+            <a href="#collection" class="gold-btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <section id="heritage" class="heritage-block">
+        <div class="heritage-img" data-aos="fade-right"></div>
+        <div class="heritage-text" data-aos="fade-left">
+            <span style="color: var(--gold); letter-spacing: 3px;">OUR STORY</span>
+            <h2 style="font-size: 3rem; margin: 1rem 0;">A Legacy in Shiv Pora</h2>
+            <p style="font-weight: 200; opacity: 0.8;">Plaza Bakery isn't just a shop; it's a landmark of Srinagar's culinary map. From our iconic <b>Kandur-style</b> breads to refined European patisserie, we blend the rustic soul of Kashmir with the elegance of modern baking.</p>
+            <p style="margin-top: 1rem; font-style: italic;">"Every loaf carries the crisp morning air of the Jhelum."</p>
+        </div>
+    </section>
+
+    <section id="collection" class="section-padding">
+        <div class="section-header" data-aos="fade-up">
+            <span>CURATED SELECTION</span>
+            <h2>The Daily Collection</h2>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card" data-aos="fade-up">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1585478259715-4dd8d4f6f0c6?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="product-info">
+                    <h3>Signature Walnut Sourdough</h3>
+                    <p style="font-size: 0.8rem; text-transform: uppercase; opacity: 0.6;">Local Walnut • 48hr Fermentation</p>
+                    <span class="price">Fresh Daily</span>
+                    <button class="gold-btn" style="padding: 0.8rem 1.5rem; font-size: 0.7rem;">Reserve Loaf</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1606893995103-a431bce9c219?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="product-info">
+                    <h3>Classic Kashmiri Cake</h3>
+                    <p style="font-size: 0.8rem; text-transform: uppercase; opacity: 0.6;">Heritage Recipe • Infused Saffron</p>
+                    <span class="price">Custom Order</span>
+                    <button class="gold-btn" style="padding: 0.8rem 1.5rem; font-size: 0.7rem;">Order Now</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="product-info">
+                    <h3>Artisan Croissants</h3>
+                    <p style="font-size: 0.8rem; text-transform: uppercase; opacity: 0.6;">French Butter • Hand-Laminated</p>
+                    <span class="price">Limited Batches</span>
+                    <button class="gold-btn" style="padding: 0.8rem 1.5rem; font-size: 0.7rem;">Reserve Batch</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bespoke" style="background-color: #f1ede4;" class="section-padding">
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <h2 class="serif" style="font-size: 3rem;">Bespoke Celebrations</h2>
+            <p style="margin: 2rem 0;">From weddings at Dal Lake to intimate celebrations in the valley, our master bakers create custom masterpieces tailored to your vision.</p>
+            <a href="tel:+919123456789" class="gold-btn" style="background: transparent; border: 1px solid var(--gold); color: var(--gold);">Consult Our Head Baker</a>
+        </div>
+    </section>
+
+    <footer id="visit" style="background: var(--dark-espresso); color: white; padding: 5rem 10%;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4rem;">
+            <div>
+                <h3 class="serif" style="color: var(--gold); font-size: 2rem;">Visit Us</h3>
+                <p style="margin-top: 1rem; opacity: 0.7;">Ram Munshi Bagh, Shiv Pora<br>Srinagar, J&K 190004</p>
+            </div>
+            <div>
+                <h3 class="serif" style="color: var(--gold); font-size: 2rem;">Hours</h3>
+                <p style="margin-top: 1rem; opacity: 0.7;">Monday — Sunday<br>08:00 AM – 09:30 PM</p>
+            </div>
+            <div>
+                <h3 class="serif" style="color: var(--gold); font-size: 2rem;">Contact</h3>
+                <p style="margin-top: 1rem; opacity: 0.7;">+91 91234 56789<br>concierge@plazabakery.com</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 5rem; opacity: 0.3; font-size: 0.8rem; letter-spacing: 2px;">
+            © 1992 PLAZA BAKERY SRINAGAR. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Navbar Scroll Effect
+        window.onscroll = function() {
+            const nav = document.getElementById('main-nav');
+            if (window.pageYOffset > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        };
+    </script>
+</body>
+</html>
